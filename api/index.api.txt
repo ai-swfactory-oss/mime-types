@@ -1,0 +1,12 @@
+Charset: type Charset = NonNullable<ExtractCharset<DbValue>>;
+Extension: type Extension = ExtractExtension<DbValue>;
+MimeData: interface MimeData { source?: Source; charset?: Charset; compressible?: boolean; extensions?: readonly Extension[]; }
+MimeType: type MimeType = keyof typeof db;
+Source: type Source = NonNullable<ExtractSource<DbValue>>;
+charset: const charset: (type: unknown) => Charset | "UTF-8" | false
+charsets: const charsets: { lookup: typeof charset; }
+contentType: const contentType: (str: unknown) => string | false
+extension: const extension: (type: unknown) => Extension | false
+extensions: const extensions: Readonly<Partial<Record<MimeType, readonly Extension[]>>>
+lookup: const lookup: (path: unknown) => MimeType | false
+types: const types: Readonly<Partial<Record<Extension, MimeType>>>
